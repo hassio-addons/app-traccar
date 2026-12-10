@@ -16,7 +16,7 @@ ARG TRACCAR_VERSION="v6.18.0"
 RUN \
     apk add --no-cache \
         mariadb-client=11.8.10-r0 \
-        nginx=1.30.8-r1 \
+        nginx=1.30.8-r2 \
         nss=3.133-r0 \
         openjdk21-jre-headless=21.0.13.1_p2-r0 \
         xmlstarlet=1.6.1-r2 \
