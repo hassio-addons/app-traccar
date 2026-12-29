@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -17,9 +17,9 @@ RUN \
     apk add --no-cache \
         mariadb-client=11.8.10-r0 \
         nginx=1.30.9-r0 \
-        nss=3.133-r0 \
+        nss=3.134-r0 \
         openjdk21-jre-headless=21.0.13.1_p2-r0 \
-        xmlstarlet=1.6.1-r2 \
+        xmlstarlet=1.7.0-r0 \
     \
     && curl -J -L -o /tmp/traccar.zip \
       "https://github.com/traccar/traccar/releases/download/${TRACCAR_VERSION}/traccar-other-${TRACCAR_VERSION#v}.zip" \
