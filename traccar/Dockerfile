@@ -12,7 +12,7 @@ COPY rootfs /
 WORKDIR /opt/traccar
 
 # Setup base
-ARG TRACCAR_VERSION="v6.18.0"
+ARG TRACCAR_VERSION="v6.18.1"
 RUN \
     apk add --no-cache \
         mariadb-client=11.8.10-r0 \
