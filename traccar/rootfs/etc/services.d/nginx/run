@@ -1,8 +1,8 @@
 #!/command/with-contenv bashio
 # ==============================================================================
 # Home Assistant Community App: Traccar
-# Runs the Nginx daemon
+# Runs the NGINX daemon
 # ==============================================================================
 bashio::net.wait_for 18682 localhost 900
-bashio::log.info "Starting NGinx server..."
+bashio::log.info "Starting NGINX..."
 exec nginx
