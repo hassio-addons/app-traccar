@@ -10,7 +10,7 @@ readonly USER_CONFIG="/config/traccar.xml"
 declare error
 
 if xmlstarlet sel -Q -t -c "/properties/entry[@key='config.default']" \
-    "${USER_CONFIG}" 2>/dev/null;
+    "${USER_CONFIG}" 2> /dev/null
 then
     # Left over from older versions of this app; it no longer does anything.
     bashio::log.notice \
@@ -25,7 +25,7 @@ fi
 # reach Traccar as a literal "&amp;".
 mkdir -p "$(dirname "${RUNTIME_CONFIG}")"
 if ! error=$(xmlstarlet tr "${MERGE}" -s "user=${USER_CONFIG}" \
-    "${DEFAULTS}" 2>&1 >"${RUNTIME_CONFIG}");
+    "${DEFAULTS}" 2>&1 > "${RUNTIME_CONFIG}")
 then
     bashio::log.error "${error}"
     bashio::exit.nok "Failed to build the Traccar configuration"
