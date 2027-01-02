@@ -84,6 +84,31 @@ The private key file to use for SSL.
 
 **Note**: _The file MUST be stored in `/ssl/`, which is the default_
 
+## Ingress
+
+Traccar's web interface opens from the Home Assistant sidebar and from the
+"OPEN WEB UI" button, and Home Assistant takes care of the connection. This also
+works from outside your home, through Home Assistant Cloud or any other way you
+reach Home Assistant remotely. The web port of this app doesn't have to be
+reachable from the internet for that.
+
+Traccar's web interface is built to run at the root of an address, and Ingress
+serves it below a path of Home Assistant. The app changes the one line of the
+start page that sets that root (`<base href="/">`) and passes everything else
+on untouched. Traccar keeps its own login, also behind Ingress.
+
+Ingress is a second way in to the web interface, not a replacement:
+
+- The direct address of the web interface, for example
+  `http://homeassistant.local:8082`, keeps working as before. If you don't use
+  it, clear the port of the web interface in the network settings of the app,
+  and it is no longer available on your network.
+- Trackers and the Traccar mobile apps connect to the protocol ports, which
+  Ingress doesn't change. See "Enabling more protocols" below.
+
+**Note**: _Only Home Assistant can connect to the port that Ingress uses. Every
+other connection to it is refused._
+
 ## Integrating into Home Assistant
 
 The `traccar` integration of Home Assistant makes it possible to transfer all
