@@ -22,7 +22,7 @@ fi
 
 # The properties DTD is referenced by URL, which libxml2 refuses to fetch.
 # That refusal is harmless but noisy, so the notices are filtered out here.
-if ! xmlstarlet val -q "${USER_CONFIG}" 2>/dev/null; then
+if ! xmlstarlet val -q "${USER_CONFIG}" 2> /dev/null; then
     bashio::log.error "Your traccar.xml is not valid XML:"
     xmlstarlet val -e "${USER_CONFIG}" 2>&1 \
         | grep -vE 'properties\.dtd|network entity' >&2 || true
@@ -31,7 +31,7 @@ fi
 
 # Without a <properties> root element, every setting in the file would be
 # silently ignored, which is a lot harder to spot than an upfront error.
-if ! xmlstarlet sel -Q -t -c "/properties" "${USER_CONFIG}" 2>/dev/null; then
+if ! xmlstarlet sel -Q -t -c "/properties" "${USER_CONFIG}" 2> /dev/null; then
     bashio::log.error "Your traccar.xml has no <properties> root element,"
     bashio::log.error "which means none of your settings can be applied."
     bashio::exit.nok "Please correct your traccar.xml and restart the app"

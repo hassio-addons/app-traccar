@@ -19,7 +19,7 @@ declare url
 # When the user points Traccar at a database of their own, the app stays out
 # of the way completely.
 if xmlstarlet sel -Q -t -c "/properties/entry[@key='database.driver']" \
-    "${USER_CONFIG}" 2>/dev/null;
+    "${USER_CONFIG}" 2> /dev/null
 then
     exit 0
 fi
@@ -73,14 +73,14 @@ username=$(bashio::services "mysql" "username")
 
 # Create database if not exists
 echo "CREATE DATABASE IF NOT EXISTS traccar;" \
-  | mysql --skip-ssl -h "${host}" -P "${port}" -u "${username}" -p"${password}"
+    | mysql --skip-ssl -h "${host}" -P "${port}" -u "${username}" -p"${password}"
 
 # Traccar can leave its schema migration locked when it is stopped halfway
 # through one, which blocks every start after that. On a database this app
 # does not manage itself, clearing that lock is up to the user.
 echo "UPDATE DATABASECHANGELOGLOCK SET locked=0;" \
-  | mysql --skip-ssl -h "${host}" -P "${port}" -u "${username}" -p"${password}" \
-      traccar 2>/dev/null || true
+    | mysql --skip-ssl -h "${host}" -P "${port}" -u "${username}" -p"${password}" \
+        traccar 2> /dev/null || true
 
 # Update Traccar XML configuration for database. All four keys are shipped
 # in the defaults, so they are updated in place; inserting new elements makes
@@ -89,10 +89,10 @@ echo "UPDATE DATABASECHANGELOGLOCK SET locked=0;" \
 url="jdbc:mysql://${host}:${port}/traccar?serverTimezone=UTC&useSSL=false&allowMultiQueries=true&autoReconnect=true&useUnicode=yes&characterEncoding=UTF-8&sessionVariables=sql_mode=''"
 
 xmlstarlet ed -L \
-  -u "/properties/entry[@key='database.driver']" -v "com.mysql.cj.jdbc.Driver" \
-  -u "/properties/entry[@key='database.url']" -v "${url}" \
-  -u "/properties/entry[@key='database.user']" -v "${username}" \
-  -u "/properties/entry[@key='database.password']" -v "${password}" \
-  "${CONFIG}"
+    -u "/properties/entry[@key='database.driver']" -v "com.mysql.cj.jdbc.Driver" \
+    -u "/properties/entry[@key='database.url']" -v "${url}" \
+    -u "/properties/entry[@key='database.user']" -v "${username}" \
+    -u "/properties/entry[@key='database.password']" -v "${password}" \
+    "${CONFIG}"
 
 touch "${MARKER}"
