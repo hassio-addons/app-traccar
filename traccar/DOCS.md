@@ -100,11 +100,14 @@ on untouched. Traccar keeps its own login, also behind Ingress.
 Ingress is a second way in to the web interface, not a replacement:
 
 - The direct address of the web interface, for example
-  `http://homeassistant.local:8082`, keeps working as before. If you don't use
-  it, clear the port of the web interface in the network settings of the app,
-  and it is no longer available on your network.
-- Trackers and the Traccar mobile apps connect to the protocol ports, which
-  Ingress doesn't change. See "Enabling more protocols" below.
+  `http://homeassistant.local:8082`, keeps working as before. Keep it if you
+  use the Traccar Manager mobile app: Manager connects to the address of the
+  web server, which Ingress can't provide. If nothing needs the direct address,
+  clear the port of the web interface in the network settings of the app, and
+  it is no longer available on your network.
+- Trackers and the Traccar Client mobile app connect to the protocol ports,
+  like the OsmAnd one, which Ingress doesn't change. See "Enabling more
+  protocols" below.
 
 **Note**: _Only Home Assistant can connect to the port that Ingress uses. Every
 other connection to it is refused._
